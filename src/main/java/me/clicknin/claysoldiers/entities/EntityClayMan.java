@@ -14,8 +14,11 @@ import net.minecraft.core.entity.Entity;
 import net.minecraft.core.entity.EntityBobber;
 import net.minecraft.core.entity.EntityItem;
 import net.minecraft.core.entity.EntityLiving;
+import net.minecraft.core.entity.Mob;
 import net.minecraft.core.entity.animal.EntityAnimal;
 import net.minecraft.core.entity.monster.EntityMonster;
+import net.minecraft.core.entity.monster.MobHuman;
+import net.minecraft.core.entity.monster.MobMonster;
 import net.minecraft.core.entity.player.EntityPlayer;
 import net.minecraft.core.item.Item;
 import net.minecraft.core.item.ItemFood;
@@ -27,7 +30,9 @@ import net.minecraft.core.world.pathfinder.Path;
 
 import java.util.List;
 
-public class EntityClayMan extends EntityAnimal {
+import org.jetbrains.annotations.NotNull;
+
+public class EntityClayMan extends MobMonster {
     public int clayTeam;
     public int weaponPoints;
     public int armorPoints;
@@ -59,6 +64,8 @@ public class EntityClayMan extends EntityAnimal {
     public Entity targetFollow;
     public Entity killedByPlayer;
 
+    public Entity testEntity;
+    
     public EntityClayMan(World world) {
         super(world);
         this.health = 20;
@@ -1611,7 +1618,7 @@ public class EntityClayMan extends EntityAnimal {
             this.zd += d2;
         }
     }
-
+    
     @Override
     public void knockBack(Entity entity, int i, double d, double d1) {
         if(this.gooTime <= 0) {
@@ -1640,4 +1647,22 @@ public class EntityClayMan extends EntityAnimal {
 
         }
     }
+
+	@Override
+	public void addAdditionalSaveData(com.mojang.nbt.tags.@NotNull CompoundTag arg0) {
+		// TODO Auto-generated method stub
+		
+	}
+
+	@Override
+	protected void defineSynchedData() {
+		// TODO Auto-generated method stub
+		
+	}
+
+	@Override
+	public void readAdditionalSaveData(com.mojang.nbt.tags.@NotNull CompoundTag arg0) {
+		// TODO Auto-generated method stub
+		
+	}
 }
